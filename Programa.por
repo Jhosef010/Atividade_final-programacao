@@ -19,6 +19,14 @@ programa{
 		escreva("Escolha uma opção: ")
 		leia(opcao)
 
-	
-  }
- }    
+		limpa()
+
+		escolha (opcao){
+			caso 1:
+			 registrarEntrada(placas, modelos, horaEntrada, ocupado)
+			 pare
+			
+     }
+  }  
+  
+ }  
