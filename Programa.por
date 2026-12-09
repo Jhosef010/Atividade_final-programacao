@@ -1,7 +1,10 @@
 programa{
 	funcao inicio(){
-		inteiro opcao
-
+		inteiro opcao = -1
+    cadeia placas[10]
+		cadeia modelos[10]
+		inteiro horaEntrada[10]
+		inteiro ocupado[10]
 		
 		limpa()
 		escreva("==========================================\n")
