@@ -54,6 +54,27 @@ programa{
 		}
 		escreva("Veículo não encontrado.\n")
 	}
+
+
+	funcao listarVeiculos(cadeia placas[], cadeia modelos[], inteiro horaEntrada[], inteiro ocupado[])
+	{
+		logico temVeiculo = falso
+
+		para (inteiro i = 0; i < 10; i++)
+		{
+			se (ocupado[i] == 1)
+			{
+				escreva("Vaga ", i + 1, " - Placa: ", placas[i], " | Modelo: ", modelos[i], " | Entrada: ", horaEntrada[i], "h\n")
+				temVeiculo = verdadeiro
+			}
+		}
+
+		se (temVeiculo == falso)
+		{
+			escreva("Nenhum veículo estacionado.\n")
+		}
+	}
+
 	funcao inicio(){
 		inteiro opcao = -1
     cadeia placas[10]
