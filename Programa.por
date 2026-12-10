@@ -98,7 +98,8 @@ programa{
 		cadeia modelos[10]
 		inteiro horaEntrada[10]
 		inteiro ocupado[10]
-		
+		cadeia enter
+    
 		limpa()
 		escreva("==========================================\n")
 		escreva("   SISTEMA DE CONTROLE DE ESTACIONAMENTO  \n")
