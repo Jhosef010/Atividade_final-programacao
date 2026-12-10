@@ -20,6 +20,40 @@ programa{
 		escreva("Estacionamento lotado!\n")
 	}
 
+	funcao registrarSaida(cadeia placas[], cadeia modelos[], inteiro horaEntrada[], inteiro ocupado[])
+	{
+		cadeia placaBusca
+		inteiro horaSaida, tempo
+		real valor
+
+		escreva("Digite a placa do veículo: ")
+		leia(placaBusca)
+
+		para (inteiro i = 0; i < 10; i++)
+		{
+			se (ocupado[i] == 1 e placas[i] == placaBusca)
+			{
+				escreva("Digite a hora de saída (0 a 23): ")
+				leia(horaSaida)
+
+				tempo = horaSaida - horaEntrada[i]
+				se (tempo <= 0)
+				{
+					tempo = 1
+				}
+				valor = tempo * 5.0
+
+				escreva("Modelo: ", modelos[i], " | Tempo: ", tempo, "h | Total: R$ ", valor, "\n")
+
+				ocupado[i] = 0
+				placas[i] = ""
+				modelos[i] = ""
+				horaEntrada[i] = 0
+				retorne
+			}
+		}
+		escreva("Veículo não encontrado.\n")
+	}
 	funcao inicio(){
 		inteiro opcao = -1
     cadeia placas[10]
