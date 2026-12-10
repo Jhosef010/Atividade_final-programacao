@@ -99,7 +99,12 @@ programa{
 		inteiro horaEntrada[10]
 		inteiro ocupado[10]
 		cadeia enter
-    
+
+		para (inteiro i = 0; i < 10; i++)
+		{
+			ocupado[i] = 0
+		}
+
 		limpa()
 		escreva("==========================================\n")
 		escreva("   SISTEMA DE CONTROLE DE ESTACIONAMENTO  \n")
