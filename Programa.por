@@ -122,3 +122,6 @@ programa{
 				caso 2:
 					registrarSaida(placas, modelos, horaEntrada, ocupado)
 					pare          
+				caso 3:
+					listarVeiculos(placas, modelos, horaEntrada, ocupado)
+					pare
