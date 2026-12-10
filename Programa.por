@@ -1,6 +1,5 @@
 programa{
-
-  	funcao registrarEntrada(cadeia placas[], cadeia modelos[], inteiro horaEntrada[], inteiro ocupado[])
+	funcao registrarEntrada(cadeia placas[], cadeia modelos[], inteiro horaEntrada[], inteiro ocupado[])
 	{
 		para (inteiro i = 0; i < 10; i++)
 		{
@@ -55,7 +54,6 @@ programa{
 		escreva("Veículo não encontrado.\n")
 	}
 
-
 	funcao listarVeiculos(cadeia placas[], cadeia modelos[], inteiro horaEntrada[], inteiro ocupado[])
 	{
 		logico temVeiculo = falso
@@ -75,7 +73,6 @@ programa{
 		}
 	}
 
-
 	funcao consultarVagas(inteiro ocupado[])
 	{
 		inteiro livres = 0
@@ -91,34 +88,63 @@ programa{
 		escreva("Vagas livres: ", livres, " | Vagas ocupadas: ", 10 - livres, "\n")
 	}
 
-
-	funcao inicio(){
+	funcao inicio()
+	{
 		inteiro opcao = -1
-    cadeia placas[10]
+		cadeia placas[10]
 		cadeia modelos[10]
 		inteiro horaEntrada[10]
 		inteiro ocupado[10]
-		
-		limpa()
-		escreva("==========================================\n")
-		escreva("   SISTEMA DE CONTROLE DE ESTACIONAMENTO  \n")
-		escreva("==========================================\n")
-		escreva("1 - Registrar entrada de veículo\n")
-		escreva("2 - Registrar saída de veículo\n")
-		escreva("3 - Listar veículos estacionados\n")
-		escreva("4 - Consultar vagas disponíveis\n")
-		escreva("0 - Sair\n")
-		escreva("==========================================\n")
-		escreva("Escolha uma opção: ")
-		leia(opcao)
+		cadeia enter
 
-		limpa()
+		para (inteiro i = 0; i < 10; i++)
+		{
+			ocupado[i] = 0
+		}
 
-		escolha (opcao){
-			caso 1:
-	
-			
-     }
-  }  
-  
- }  
+		enquanto (opcao != 0)
+		{
+			limpa()
+			escreva("==========================================\n")
+			escreva("   SISTEMA DE CONTROLE DE ESTACIONAMENTO  \n")
+			escreva("==========================================\n")
+			escreva("1 - Registrar entrada de veículo\n")
+			escreva("2 - Registrar saída de veículo\n")
+			escreva("3 - Listar veículos estacionados\n")
+			escreva("4 - Consultar vagas disponíveis\n")
+			escreva("0 - Sair\n")
+			escreva("==========================================\n")
+			escreva("Escolha uma opção: ")
+			leia(opcao)
+
+			limpa()
+
+			escolha (opcao)
+			{
+				caso 1:
+					registrarEntrada(placas, modelos, horaEntrada, ocupado)
+					pare
+				caso 2:
+					registrarSaida(placas, modelos, horaEntrada, ocupado)
+					pare
+				caso 3:
+					listarVeiculos(placas, modelos, horaEntrada, ocupado)
+					pare
+				caso 4:
+					consultarVagas(ocupado)
+					pare
+				caso 0:
+					escreva("Saindo...\n")
+					pare
+				caso contrario:
+					escreva("Opção inválida!\n")
+			}
+
+			se (opcao != 0)
+			{
+				escreva("\nPressione ENTER para continuar...")
+				leia(enter)
+			}
+		}
+	}
+}
