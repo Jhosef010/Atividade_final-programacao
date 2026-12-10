@@ -75,6 +75,23 @@ programa{
 		}
 	}
 
+
+	funcao consultarVagas(inteiro ocupado[])
+	{
+		inteiro livres = 0
+
+		para (inteiro i = 0; i < 10; i++)
+		{
+			se (ocupado[i] == 0)
+			{
+				livres++
+			}
+		}
+
+		escreva("Vagas livres: ", livres, " | Vagas ocupadas: ", 10 - livres, "\n")
+	}
+
+
 	funcao inicio(){
 		inteiro opcao = -1
     cadeia placas[10]
